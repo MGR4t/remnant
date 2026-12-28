@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REMNANT // 00031</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+    --bg: #06040a;
+    --purple: #a855f7;
+    --bright: #d8a4ff;
+    --dark: #351052;
+    --muted: #715184;
+    --border: #321442;
+}
+
+* {
+    box-sizing: border-box;
+    cursor: crosshair;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: #bda9cb;
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(200,150,255,.025) 1px,
+        transparent 2px,
+        transparent 4px
+    );
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9;
+    background: radial-gradient(
+        ellipse,
+        transparent 20%,
+        rgba(0,0,0,.85) 100%
+    );
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+/* TOP BAR */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 52px;
+    height: 52px;
+    filter: drop-shadow(0 0 7px var(--purple));
+}
+
+.brand-name {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--bright);
+}
+
+.brand-sub {
+    font-size: 9px;
+    color: #68427d;
+    margin-top: 5px;
+}
+
+.connection {
+    color: #b75aff;
+    animation: blink 2s infinite;
+}
+
+/* MAIN */
+
+.warning {
+    color: #a64ad4;
+    letter-spacing: 5px;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 75px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--bright);
+    font-size: clamp(35px, 8vw, 75px);
+    letter-spacing: 12px;
+    font-weight: normal;
+    margin: 20px 0;
+    animation: flicker 5s infinite;
+    text-shadow:
+        0 0 10px #8e36ce,
+        0 0 35px #6b20a0;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 11px;
+    color: #67427a;
+    letter-spacing: 4px;
+}
+
+/* COUNTDOWN */
+
+.countdown-box {
+    margin: 85px auto;
+    text-align: center;
+    border: 1px solid var(--border);
+    padding: 40px 10px;
+    background: rgba(40,0,65,.15);
+    box-shadow:
+        0 0 30px #170523,
+        inset 0 0 30px rgba(100,30,150,.05);
+}
+
+.countdown-label {
+    font-size: 11px;
+    color: #a855f7;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+#countdown {
+    font-size: clamp(25px, 6vw, 55px);
+    color: #e4caff;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px #9d43e8;
+}
+
+.date {
+    font-size: 12px;
+    color: #8751a8;
+    margin-top: 25px;
+}
+
+/* PANELS */
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.panel {
+    border: 1px solid #30203d;
+    padding: 20px;
+    min-height: 190px;
+    background: rgba(12,7,18,.9);
+    transition: border-color .3s, box-shadow .3s;
+}
+
+.panel:hover {
+    border-color: #9c4bd0;
+    box-shadow: 0 0 15px #321047;
+}
+
+.panel h3 {
+    color: #b56ae7;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    border-bottom: 1px solid #291b35;
+    padding-bottom: 12px;
+}
+
+.code {
+    font-size: 11px;
+    line-height: 2;
+    color: #806b91;
+    word-break: break-all;
+}
+
+.code span {
+    color: #d17aff;
+}
+
+/* TERMINAL */
+
+.terminal {
+    margin-top: 25px;
+    border: 1px solid #382044;
+    padding: 20px;
+    min-height: 210px;
+    background: #08050c;
+}
+
+.terminal h3 {
+    font-size: 11px;
+    color: #b56ae7;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+#logs {
+    font-size: 11px;
+    line-height: 2;
+    color: #796887;
+    overflow: hidden;
+}
+
+.bottom {
+    text-align: center;
+    margin-top: 100px;
+    padding-bottom: 40px;
+    font-size: 10px;
+    color: #44334e;
+    line-height: 3;
+}
+
+.glitch {
+    animation: glitch .2s infinite;
+}
+
+/* EFFECTS */
+
+@keyframes flicker {
+    0%, 19%, 21%, 63%, 65%, 100% { opacity: 1; }
+    20%, 64% { opacity: .3; }
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    25% { transform: translate(2px, -1px); }
+    50% { transform: translate(-2px, 1px); }
+    75% { transform: translate(1px, 2px); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .3; }
+}
+
+@media(max-width:600px) {
+    .grid { grid-template-columns: 1fr; }
+    .container { padding: 20px 15px; }
+    h1 { letter-spacing: 5px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+
+        <div class="brand">
+
+            <!-- CYBERPUNK RAT LOGO -->
+
+            <svg class="logo"
+                 viewBox="0 0 100 100"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <!-- Outer circuitry -->
+                <path d="M50 4 L91 27 L91 73 L50 96 L9 73 L9 27 Z"
+                      stroke="#a855f7"
+                      stroke-width="2"/>
+
+                <path d="M50 11 L84 31 L84 69 L50 89 L16 69 L16 31 Z"
+                      stroke="#572477"
+                      stroke-width="1"/>
+
+                <!-- Ears -->
+                <path d="M28 42 L23 20 L43 34"
+                      stroke="#d8a4ff"
+                      stroke-width="3"
+                      stroke-linejoin="round"/>
+
+                <path d="M72 42 L77 20 L57 34"
+                      stroke="#d8a4ff"
+                      stroke-width="3"
+                      stroke-linejoin="round"/>
+
+                <!-- Head -->
+                <path d="M29 40
+                         L38 32
+                         L50 35
+                         L62 32
+                         L71 40
+                         L76 57
+                         L66 72
+                         L50 79
+                         L34 72
+                         L24 57 Z"
+                      fill="#160b21"
+                      stroke="#c77bff"
+                      stroke-width="2.5"/>
+
+                <!-- Cybernetic plates -->
+                <path d="M50 36 L50 75"
+                      stroke="#7d35b1"
+                      stroke-width="2"/>
+
+                <path d="M29 49 L41 54 L35 64"
+                      stroke="#a855f7"
+                      stroke-width="2"/>
+
+                <path d="M71 49 L59 54 L65 64"
+                      stroke="#a855f7"
+                      stroke-width="2"/>
+
+                <!-- Eyes -->
+                <path d="M35 51 L45 48 L45 56 L35 58 Z"
+                      fill="#d8a4ff"/>
+
+                <path d="M65 51 L55 48 L55 56 L65 58 Z"
+                      fill="#d8a4ff"/>
+
+                <!-- Nose -->
+                <path d="M45 66 L50 63 L55 66 L50 70 Z"
+                      fill="#a855f7"/>
+
+                <!-- Whiskers -->
+                <path d="M28 62 L12 57 M28 67 L11 69
+                         M72 62 L88 57 M72 67 L89 69"
+                      stroke="#b56ae7"
+                      stroke-width="1.5"/>
+
+                <!-- Circuit details -->
+                <path d="M17 43 L24 43 M76 43 L83 43
+                         M50 12 L50 25"
+                      stroke="#d8a4ff"
+                      stroke-width="2"/>
+
+                <circle cx="17" cy="43" r="2" fill="#d8a4ff"/>
+                <circle cx="83" cy="43" r="2" fill="#d8a4ff"/>
+
+            </svg>
+
+            <div>
+                <div class="brand-name">RΞMNANT</div>
+                <div class="brand-sub">RAT NETWORK // 00031</div>
+            </div>
+
+        </div>
+
+        <span class="connection">● CONNECTION UNSTABLE</span>
+
+    </div>
+
+    <div class="warning">
+        ⚠ UNAUTHORIZED ACCESS DETECTED ⚠
+    </div>
+
+    <h1 id="title">REMNANT</h1>
+
+    <div class="subtitle">
+        YOU WERE NOT MEANT TO BE HERE
+    </div>
+
+    <div class="countdown-box">
+
+        <div class="countdown-label">
+            TIME REMAINING UNTIL EVENT
+        </div>
+
+        <div id="countdown">CALCULATING...</div>
+
+        <div class="date">
+            31 / 12 / 2026 — 17:00:00
+        </div>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="panel">
+            <h3>TRANSMISSION // 01</h3>
+            <div class="code" id="cipher1"></div>
+        </div>
+
+        <div class="panel">
+            <h3>TRANSMISSION // 02</h3>
+            <div class="code" id="cipher2"></div>
+        </div>
+
+        <div class="panel">
+            <h3>COORDINATES</h3>
+            <div class="code">
+                51° 00' 00.0" N<br>
+                03° 00' 00.0" E<br>
+                <span>LOCATION UNKNOWN</span><br>
+                DEPTH: -000
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>SUBJECT STATUS</h3>
+            <div class="code">
+                ID: 00000031<br>
+                MEMORY: <span>FRAGMENTED</span><br>
+                OBSERVER: PRESENT<br>
+                EXIT: <span>UNAVAILABLE</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="terminal">
+        <h3>LIVE SYSTEM LOG</h3>
+        <div id="logs"></div>
+    </div>
+
+    <div class="bottom">
+        END OF TRANSMISSION<br>
+        THERE IS NOTHING TO SEE HERE.<br>
+        <span style="color:#bd75ed">
+            DO NOT WAIT FOR IT.
+        </span>
+        <br><br>
+        0x4D 0x45 0x4D 0x4F 0x52 0x59
+    </div>
+
+</div>
+
+<script>
+
+const target = new Date(2026, 11, 31, 17, 0, 0).getTime();
+
+function updateCountdown() {
+
+    const difference = target - Date.now();
+
+    if (difference <= 0) {
+        document.getElementById("countdown").textContent =
+            "THE TIME HAS COME";
+        return;
+    }
+
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor(difference / 3600000) % 24;
+    const minutes = Math.floor(difference / 60000) % 60;
+    const seconds = Math.floor(difference / 1000) % 60;
+
+    document.getElementById("countdown").textContent =
+        `${String(days).padStart(3,"0")}:` +
+        `${String(hours).padStart(2,"0")}:` +
+        `${String(minutes).padStart(2,"0")}:` +
+        `${String(seconds).padStart(2,"0")}`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// RANDOM CIPHERS
+
+const characters =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}<>?/\\|";
+
+function randomCipher(length) {
+
+    let output = "";
+
+    for (let i = 0; i < length; i++) {
+        output += characters[
+            Math.floor(Math.random() * characters.length)
+        ];
+    }
+
+    return output;
+}
+
+function updateCiphers() {
+
+    document.getElementById("cipher1").innerHTML =
+        `<span>${randomCipher(24)}</span><br>` +
+        `${randomCipher(30)}<br>` +
+        `${randomCipher(22)}<br>` +
+        `<span>${randomCipher(18)}</span>`;
+
+    document.getElementById("cipher2").innerHTML =
+        `${randomCipher(18)}<br>` +
+        `<span>${randomCipher(30)}</span><br>` +
+        `${randomCipher(25)}<br>` +
+        `${randomCipher(20)}`;
+}
+
+updateCiphers();
+setInterval(updateCiphers, 3500);
+
+// SYSTEM LOGS
+
+const messages = [
+    "connection established...",
+    "reading sector 07...",
+    "ERROR: memory block missing",
+    "reconstructing archived data...",
+    "observer detected",
+    "unknown process running",
+    "checksum mismatch: 0x00031",
+    "attempting to identify subject...",
+    "IDENTIFICATION FAILED",
+    "incoming transmission intercepted",
+    "signal origin: NULL",
+    "clock synchronization complete",
+    "do not acknowledge the signal",
+    "recording session...",
+    "something is wrong",
+    "archive integrity: 31%",
+    "repeated sequence detected",
+    "the previous entry was not written by us",
+    "WARNING: TIME DISCREPANCY",
+    "awaiting scheduled event..."
+];
+
+const logs = document.getElementById("logs");
+
+function addLog() {
+
+    const time = new Date().toLocaleTimeString();
+
+    const message =
+        messages[Math.floor(Math.random() * messages.length)];
+
+    const line = document.createElement("div");
+
+    line.textContent = `[${time}] ${message}`;
+
+    logs.appendChild(line);
+
+    if (logs.children.length > 8) {
+        logs.removeChild(logs.firstChild);
+    }
+}
+
+for (let i = 0; i < 5; i++) addLog();
+
+setInterval(addLog, 2200);
+
+// GLITCH EFFECT
+
+setInterval(() => {
+
+    if (Math.random() < 0.2) {
+
+        document.body.classList.add("glitch");
+
+        setTimeout(() => {
+            document.body.classList.remove("glitch");
+        }, 200);
+    }
+
+}, 3000);
+
+// RANDOM TITLE
+
+const titles = [
+    "REMNANT",
+    "DO NOT INTERFERE",
+    "31",
+    "YOU ARE EARLY",
+    "STILL WATCHING",
+    "REMNANT"
+];
+
+setInterval(() => {
+
+    document.title =
+        titles[Math.floor(Math.random() * titles.length)];
+
+}, 5000);
+
+</script>
+</body>
+</html>
